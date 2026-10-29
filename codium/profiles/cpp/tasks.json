@@ -1,0 +1,17 @@
+{
+    // [N] User-level tasks for the C/C++ profile (available in every folder, no project files needed).
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "C/C++: build active file (debug)",
+            "type": "shell",
+            "command": "echo unsupported platform",
+            "linux": {
+                "command": "if [ \"${fileExtname}\" = \".c\" ]; then cc -std=c17 -g -O0 -Wall -Wextra \"${file}\" -o \"${fileDirname}/${fileBasenameNoExtension}\" -lm; else c++ -std=c++20 -g -O0 -Wall -Wextra \"${file}\" -o \"${fileDirname}/${fileBasenameNoExtension}\"; fi"
+            },
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": ["$gcc"],
+            "presentation": { "reveal": "silent", "clear": true }
+        }
+    ]
+}

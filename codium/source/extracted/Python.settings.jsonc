@@ -1,0 +1,7 @@
+{
+    "workbench.colorTheme": "Dark+",
+    "files.autoSave": "afterDelay",
+    "editor.fontFamily": "JetBrainsMono Nerd Font",
+    "terminal.integrated.fontFamily": "monospace",
+    "editor.formatOnSave": true
+}

@@ -1,0 +1,39 @@
+{
+    "workbench.colorTheme": "Default Dark+",
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "prisma.showPrismaDataPlatformNotification": false,
+    "files.autoSave": "afterDelay",
+    "editor.minimap.enabled": false,
+    "cSpell.language": "en,cs",
+    "[javascript]": {
+        "editor.defaultFormatter": "vscode.typescript-language-features"
+    },
+    "workbench.colorCustomizations": {
+        "terminal.background": "#00000000"
+    },
+    "workbench.settings.applyToAllProfiles": [
+        "workbench.colorCustomizations"
+    ],
+    "[c]": {
+        "editor.defaultFormatter": "ms-vscode.cpptools"
+    },
+    "haskell.manageHLS": "GHCup",
+    "cmake.options.statusBarVisibility": "visible",
+    "[haskell]": {
+        "editor.defaultFormatter": "haskell.haskell"
+    },
+    "terminal.integrated.enableMultiLinePasteWarning": false,
+    "[cpp]": {
+        "editor.defaultFormatter": "ms-vscode.cpptools"
+    },
+    "editor.tabSize": 2,
+    "cmake.pinnedCommands": [
+        "workbench.action.tasks.configureTaskRunner",
+        "workbench.action.tasks.runTask"
+    ],
+    "cmake.showOptionsMovedNotification": false,
+    "git.autofetch": true,
+    "git.enableSmartCommit": true,
+    "window.newWindowProfile": "Default",
+    "workbench.iconTheme": "material-icon-theme"
+}

@@ -1,0 +1,20 @@
+# User-wide fallback clang-format style  [N] created 2026-10-29
+# Installed by bootstrap.sh to ~/.clang-format. clang-format/clangd search upward from the
+# edited file, so every project under $HOME without its own .clang-format uses this.
+# A project's own .clang-format always wins (nearest file is used).
+# Requires clang-format >= 16 (LineEnding). Debian 13 ships 19; verify.sh validates it.
+BasedOnStyle: LLVM
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 100
+AccessModifierOffset: -4
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+BreakBeforeBraces: Attach
+PointerAlignment: Left
+SortIncludes: CaseSensitive
+IncludeBlocks: Preserve
+SpaceAfterTemplateKeyword: true
+LineEnding: LF

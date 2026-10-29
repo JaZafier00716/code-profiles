@@ -1,0 +1,23 @@
+# Shared baseline — installed into ALL THREE profiles (Default, C/C++, Python).
+# Format: <id>   # provenance  ([R] in repo export, [N] new)
+pkief.material-icon-theme                     # [R] main, Embedded
+ms-vscode.cpptools-themes                     # [R] main (theme only; MIT, on Open VSX)
+eamodio.gitlens                               # [R] main, Embedded
+mhutchie.git-graph                            # [R] main, Embedded
+usernamehw.errorlens                          # [R] main, Embedded
+streetsidesoftware.code-spell-checker         # [R] main, Embedded
+streetsidesoftware.code-spell-checker-czech   # [R] main, Embedded (needs engine >=1.125)
+wayou.vscode-todo-highlight                   # [R] main, Embedded
+aaron-bond.better-comments                    # [R] Embedded
+alefragnani.project-manager                   # [R] Embedded
+esbenp.prettier-vscode                        # [R] main (default formatter)
+jock.svg                                      # [R] main
+ctcuff.font-preview                           # [R] main
+vsls-contrib.codetour                         # [R] main
+yatki.vscode-surround                         # [R] main
+tyriar.lorem-ipsum                            # [R] main
+editorconfig.editorconfig                     # [N] honours per-project .editorconfig
+redhat.vscode-yaml                            # [N]
+yzhang.markdown-all-in-one                    # [N]
+tamasfe.even-better-toml                      # [N] pyproject.toml etc.
+mechatroner.rainbow-csv                       # [N] CSV inspection

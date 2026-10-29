@@ -1,0 +1,17 @@
+# Python profile = baseline + these.
+ms-python.python                        # [R]
+ms-python.debugpy                       # [R]
+ms-python.vscode-python-envs            # [R]
+detachhead.basedpyright                 # [N] replaces ms-python.vscode-pylance (Microsoft-only)
+charliermarsh.ruff                      # [R] formatter + linter + import sorting
+ms-toolsai.jupyter                      # [R]
+ms-toolsai.jupyter-keymap               # [R]
+ms-toolsai.jupyter-renderers            # [R]
+ms-toolsai.vscode-jupyter-cell-tags     # [R]
+ms-toolsai.vscode-jupyter-slideshow     # [R]
+njpwerner.autodocstring                 # [R]
+kevinrose.vsc-python-indent             # [R]
+batisteo.vscode-django                  # [R]
+wholroyd.jinja                          # [R]
+humao.rest-client                       # [R] API testing
+ms-azuretools.vscode-containers         # [R] (supersedes ms-azuretools.vscode-docker)

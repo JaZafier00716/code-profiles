@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Replacement icon created 2026-10-29 (original custom icon not found in code-profiles). Stage: .vert -->
+  <path fill="#42a5f5" d="M6 3h14l7 7v17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+  <path fill="#ffffff" fill-opacity=".35" d="M20 3v5a2 2 0 0 0 2 2h5z"/>
+  <text x="15.5" y="24" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="17" fill="#ffffff">V</text>
+</svg>

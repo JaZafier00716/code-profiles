@@ -1,0 +1,7 @@
+{
+    // [N] Small replacement for hars.cppsnippets (not on Open VSX).
+    "main": { "prefix": "main", "body": ["int main(int argc, char* argv[]) {", "    $0", "    return 0;", "}"], "description": "main()" },
+    "include guard": { "prefix": "guard", "body": ["#ifndef ${1:${TM_FILENAME_BASE/(.*)/${1:/upcase}/}_H}", "#define $1", "", "$0", "", "#endif // $1"], "description": "Include guard" },
+    "class": { "prefix": "class", "body": ["class ${1:Name} {", "public:", "    $1();", "    ~$1();", "", "private:", "    $0", "};"], "description": "Class skeleton" },
+    "for range": { "prefix": "forr", "body": ["for (${1:const auto&} ${2:item} : ${3:container}) {", "    $0", "}"], "description": "Range-based for" }
+}

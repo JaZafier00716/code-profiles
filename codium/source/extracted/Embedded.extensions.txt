@@ -1,0 +1,16 @@
+aaron-bond.better-comments
+ajshort.include-autocomplete
+alefragnani.project-manager
+eamodio.gitlens
+llvm-vs-code-extensions.vscode-clangd
+mhutchie.git-graph
+ms-vscode.cmake-tools
+ms-vscode.cpp-devtools
+ms-vscode.cpptools
+pkief.material-icon-theme
+streetsidesoftware.code-spell-checker
+streetsidesoftware.code-spell-checker-czech
+twxs.cmake
+usernamehw.errorlens
+vadimcn.vscode-lldb
+wayou.vscode-todo-highlight

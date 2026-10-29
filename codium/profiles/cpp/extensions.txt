@@ -1,0 +1,6 @@
+# C/C++ profile = baseline + these.
+llvm-vs-code-extensions.vscode-clangd   # [R] Embedded — language server + formatter (clang-format engine)
+ms-vscode.cmake-tools                   # [R] main, Embedded — also provides CMake language support
+vadimcn.vscode-lldb                     # [R] main, Embedded — CodeLLDB debugger
+slevesque.shader                        # [N] GLSL language id for .vert/.frag/.geom/.tesc/.tese/.comp/.glsl
+dtoplak.vscode-glsllint                 # [N] GLSL diagnostics via glslangValidator (apt: glslang-tools)

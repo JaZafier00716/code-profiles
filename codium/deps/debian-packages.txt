@@ -1,0 +1,20 @@
+# Debian packages used by the profiles. Install with:
+#   sudo apt-get install --no-install-recommends $(grep -v '^#' deps/debian-packages.txt | awk '{print $1}')
+# C/C++
+build-essential      # gcc, g++, make
+clang                # alternative compiler (clangd/clang-tidy diagnostics match it)
+clangd               # language server used by llvm-vs-code-extensions.vscode-clangd
+clang-format         # >= 16 required by templates/clang-format (Debian 13: 19)
+clang-tidy           # clangd --clang-tidy
+cmake
+ninja-build
+gdb                  # command-line debugger (CodeLLDB ships its own LLDB)
+glslang-tools        # glslangValidator for dtoplak.vscode-glsllint
+# Python (system Python is left untouched; projects use venvs)
+python3
+python3-venv
+python3-pip
+pipx                 # for user-level CLI tools (e.g. `pipx install uv`) — optional
+# General
+git
+fonts-jetbrains-mono # fallback for the Python profile's editor font

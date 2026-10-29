@@ -1,0 +1,61 @@
+{
+    // ===== Default profile =====
+    // Provenance tags: [R] recovered from main_profile.code-profile (code-profiles@8ddf034),
+    // [R*] recovered but adapted, [N] newly added for this setup.
+
+    // ---- Shared with every profile (see workbench.settings.applyToAllProfiles) ----
+    "workbench.colorTheme": "Dark+",                       // [R*] "Default Dark+" in main_profile; "Dark+" is the id written by newer builds (Python export)
+    "workbench.iconTheme": "material-icon-theme",          // [R]
+    "workbench.colorCustomizations": {                     // [R]
+        "terminal.background": "#00000000"
+    },
+    "editor.minimap.enabled": false,                       // [R]
+    "files.autoSave": "afterDelay",                        // [R]
+    "cSpell.language": "en,cs",                            // [R]
+    "git.autofetch": true,                                 // [R]
+    "git.enableSmartCommit": true,                         // [R]
+    "terminal.integrated.enableMultiLinePasteWarning": "never", // [R*] was boolean false; setting is now an enum
+    "files.eol": "\n",                                     // [N] LF everywhere
+    "files.encoding": "utf8",                              // [N] (explicit default)
+    "files.insertFinalNewline": true,                      // [N]
+    "files.trimTrailingWhitespace": true,                  // [N]
+    "[markdown]": {
+        "files.trimTrailingWhitespace": false              // [N] trailing double-space is a Markdown line break
+    },
+    // [N] Custom shader icons. SVGs live in <extensions dir>/icons/ (user-owned, outside the
+    // theme's managed folder) — the only location Material Icon Theme accepts. Paths are
+    // relative to the theme's dist/ folder and must omit ".svg".
+    "material-icon-theme.files.associations": {
+        "*.vert": "../../icons/shader-vert",
+        "*.frag": "../../icons/shader-frag",
+        "*.geom": "../../icons/shader-geom",
+        "*.tesc": "../../icons/shader-tesc",
+        "*.tese": "../../icons/shader-tese",
+        "*.comp": "../../icons/shader-comp",
+        "*.glsl": "../../icons/shader-glsl"
+    },
+    "workbench.settings.applyToAllProfiles": [             // [R*] originally only colorCustomizations
+        "workbench.colorTheme",
+        "workbench.iconTheme",
+        "workbench.colorCustomizations",
+        "editor.minimap.enabled",
+        "files.autoSave",
+        "cSpell.language",
+        "git.autofetch",
+        "git.enableSmartCommit",
+        "terminal.integrated.enableMultiLinePasteWarning",
+        "files.eol",
+        "files.encoding",
+        "files.insertFinalNewline",
+        "files.trimTrailingWhitespace",
+        "material-icon-theme.files.associations"
+    ],
+
+    // ---- Default-profile only ----
+    "window.newWindowProfile": "Default",                  // [R]
+    "editor.tabSize": 2,                                   // [R]
+    "editor.defaultFormatter": "esbenp.prettier-vscode",   // [R]
+    "[javascript]": {                                      // [R]
+        "editor.defaultFormatter": "vscode.typescript-language-features"
+    }
+}

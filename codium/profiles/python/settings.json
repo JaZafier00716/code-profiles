@@ -1,0 +1,45 @@
+{
+    // ===== Python profile =====
+    // Based on Python.code-profile from code-profiles@8ddf034.
+    // Shared keys come from Default via workbench.settings.applyToAllProfiles.
+    // Tags: [R] recovered, [R*] recovered+adapted, [N] new.
+
+    "editor.fontFamily": "'JetBrainsMono Nerd Font', 'JetBrains Mono', 'Droid Sans Mono', monospace", // [R*] fallbacks added in case the font is missing
+    "terminal.integrated.fontFamily": "monospace",              // [R]
+    "editor.formatOnSave": true,                                 // [R]
+    "editor.tabSize": 2,                                         // [R*] general preference from main_profile; Python overridden below
+    "editor.defaultFormatter": "esbenp.prettier-vscode",         // [N] JSON/YAML/Markdown
+
+    "[python]": {                                                // [N]
+        "editor.defaultFormatter": "charliermarsh.ruff",
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports.ruff": "explicit"
+        }
+    },
+    "[yaml]": {
+        "editor.defaultFormatter": "redhat.vscode-yaml"
+    },
+    "[toml]": {
+        "editor.defaultFormatter": "tamasfe.even-better-toml"
+    },
+    "[markdown]": {
+        "files.trimTrailingWhitespace": false
+    },
+
+    // ---- Python core ----  [N]
+    // Pylance is Microsoft-only; basedpyright provides completions + type checking instead.
+    // "None" stops ms-python.python from starting Jedi alongside it (duplicate language server).
+    "python.languageServer": "None",
+    "python.terminal.activateEnvironment": true,
+    // Type-checking level for projects without their own [tool.basedpyright]/pyrightconfig.json.
+    "basedpyright.analysis.typeCheckingMode": "standard",
+    // Use the project's own ruff (pinned in its venv) when present, otherwise the bundled one.
+    "ruff.importStrategy": "fromEnvironment",
+
+    // ---- Notebooks ----  [N]
+    "notebook.formatOnSave.enabled": true,
+    "notebook.output.scrolling": true,
+    "jupyter.askForKernelRestart": false
+}
