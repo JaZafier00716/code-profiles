@@ -24,10 +24,11 @@ fi
 echo "VSCodium $("${CODIUM[@]}" --version | head -1)"
 
 strip_list() { grep -v '^\s*#' "$1" | awk 'NF{print tolower($1)}'; }
-declare -A SUBDIR=( [Default]=default [C/C++]=cpp [Python]=python )
+declare -A SUBDIR=(); NAMES=()      # profile name -> folder, written by capture.py
+while IFS=$'\t' read -r n s; do [ -n "$s" ] && { NAMES+=("$n"); SUBDIR[$n]=$s; }; done < "$ROOT/profiles/profiles.tsv"
 
 # ---------------------------------------------------------------- profiles, extensions, settings
-for name in Default "C/C++" Python; do
+for name in "${NAMES[@]}"; do
     echo "--- profile: $name"
     if ! dir=$($HELPER profile-dir "$USER_DIR" "$name"); then fail "profile '$name' missing"; continue; fi
     pass "profile '$name' exists ($dir)"
@@ -114,5 +115,5 @@ else fail "python3 -m venv failed (apt install python3-venv)"; fi
 
 echo
 [ "$FAILS" = 0 ] && echo "All checks passed." || echo "$FAILS check(s) failed."
-echo "GUI-only checks: theme/icons render, profile switcher shows 3 profiles, clangd status bar, Python interpreter picker."
+echo "GUI-only checks: theme/icons render, profile switcher shows ${#NAMES[@]} profiles, clangd status bar, Python interpreter picker."
 exit $(( FAILS > 100 ? 100 : FAILS ))

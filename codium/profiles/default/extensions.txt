@@ -1,1 +1,3 @@
 # Default profile = baseline only (see ../baseline-extensions.txt).
+janisdd.vscode-edit-csv
+pablodegroot.glsl-intellisense

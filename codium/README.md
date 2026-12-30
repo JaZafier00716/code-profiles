@@ -9,6 +9,8 @@ folder (e.g. `~/code-profiles/codium/scripts/bootstrap.sh`); they locate everyth
 
 ## Quick start (new machine)
 
+`../setup-new-machine.sh` does all of this. By hand:
+
 ```bash
 # 1. VSCodium itself (official apt repo, see https://vscodium.com/#install)
 # 2. Toolchains:
@@ -24,10 +26,17 @@ to `~/.local/state/vscodium-dev-config/backup-<timestamp>/` before it writes any
 When a profile doesn't exist yet, it opens a VSCodium window with `--profile NAME` so that
 VSCodium creates the profile itself. Close that window afterwards.
 
+## Updating from the live setup
+
+`../save-setup.sh` runs `scripts/capture.py`, which copies the current settings, keybindings, tasks,
+snippets and extension lists of every profile back into `profiles/`. New profiles are picked up
+automatically. Extensions you disabled are left out and listed in `profiles/disabled-extensions.tsv`.
+
 ## Layout
 
 ```
-profiles/baseline-extensions.txt   shared extensions installed into all 3 profiles
+profiles/profiles.tsv              profile name -> folder, written by capture.py
+profiles/baseline-extensions.txt   shared extensions installed into every profile
 profiles/default/   settings.json (+ applyToAllProfiles list = shared settings)
 profiles/cpp/       settings.json, extensions.txt, tasks.json, snippets/{c,cpp,glsl}.json
 profiles/python/    settings.json, extensions.txt

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Recreate the Default, C/C++ and Python VSCodium profiles from this repository.
+# Recreate the VSCodium profiles listed in profiles/profiles.tsv from this repository.
 #
 # Usage: scripts/bootstrap.sh [--dry-run] [--skip-extensions] [--install-deps]
 #                             [--clang-format-root DIR]
@@ -57,7 +57,7 @@ declare -A PKG=( [cc]=build-essential [c++]=build-essential [clang]=clang [clang
 MISSING=()
 for c in "${!PKG[@]}"; do command -v "$c" >/dev/null 2>&1 || MISSING+=("${PKG[$c]}"); done
 python3 -c 'import venv, ensurepip' 2>/dev/null || MISSING+=(python3-venv)
-fc-list 2>/dev/null | grep -qiE 'JetBrains ?Mono' || MISSING+=(fonts-jetbrains-mono)
+fc-list 2>/dev/null | grep -iE 'JetBrains ?Mono' >/dev/null || MISSING+=(fonts-jetbrains-mono)
 mapfile -t MISSING < <(printf '%s\n' "${MISSING[@]}" | sort -u | sed '/^$/d')
 if [ ${#MISSING[@]} -gt 0 ]; then
     warn "missing Debian packages: ${MISSING[*]}"
@@ -105,6 +105,15 @@ ensure_profile() {   # $1 = profile name
     exit 1
 }
 
+install_from_github() {   # fallback for CodeLLDB, which is large and can fail from Open VSX
+    [ "$1" = vadimcn.vscode-lldb ] || return 1
+    shift
+    local arch vsix; vsix="$(mktemp -d)/codelldb.vsix"
+    case "$(uname -m)" in x86_64) arch=x64 ;; aarch64) arch=arm64 ;; *) return 1 ;; esac
+    curl -fsSL -o "$vsix" "https://github.com/vadimcn/codelldb/releases/latest/download/codelldb-linux-$arch.vsix" \
+        && "${CODIUM[@]}" "$@" --install-extension "$vsix" >/dev/null 2>&1
+}
+
 install_exts() {     # $1 = profile name, rest = ids
     local name="$1"; shift
     local args=(); [ "$name" != Default ] && args=(--profile "$name")
@@ -112,7 +121,8 @@ install_exts() {     # $1 = profile name, rest = ids
     for id in "$@"; do
         if grep -qx "$(echo "$id" | tr 'A-Z' 'a-z')" <<<"$installed"; then continue; fi
         if [ "$DRY" = 1 ]; then echo "  [dry-run] install $id ($name)"; continue; fi
-        if ! "${CODIUM[@]}" "${args[@]}" --install-extension "$id" >/dev/null 2>&1; then
+        if ! "${CODIUM[@]}" "${args[@]}" --install-extension "$id" >/dev/null 2>&1 \
+            && ! install_from_github "$id" "${args[@]}"; then
             warn "FAILED to install $id into '$name'"; FAILED+=("$name:$id")
         else
             echo "  installed $id ($name)"
@@ -128,12 +138,14 @@ write_profile_files() {   # $1 = name, $2 = repo subdir
     dir=$($HELPER profile-dir "$USER_DIR" "$name")
     say "Writing settings for '$name' -> $dir/settings.json"
     run $HELPER merge-settings "$sub/settings.json" "$dir/settings.json"
-    if [ -f "$sub/tasks.json" ]; then
-        if [ -f "$dir/tasks.json" ] && ! cmp -s "$sub/tasks.json" "$dir/tasks.json"; then
-            warn "$dir/tasks.json exists and differs; wrote ours to tasks.json.dev-config instead"
-            run cp "$sub/tasks.json" "$dir/tasks.json.dev-config"
-        else run cp "$sub/tasks.json" "$dir/tasks.json"; fi
-    fi
+    local j
+    for j in tasks.json keybindings.json; do
+        [ -f "$sub/$j" ] || continue
+        if [ -f "$dir/$j" ] && ! cmp -s "$sub/$j" "$dir/$j"; then
+            warn "$dir/$j exists and differs; wrote ours to $j.dev-config instead"
+            run cp "$sub/$j" "$dir/$j.dev-config"
+        else run cp "$sub/$j" "$dir/$j"; fi
+    done
     if [ -d "$sub/snippets" ]; then
         run mkdir -p "$dir/snippets"
         for f in "$sub"/snippets/*.json; do
@@ -147,8 +159,9 @@ write_profile_files() {   # $1 = name, $2 = repo subdir
 }
 
 FAILED=()
-declare -A SUBDIR=( [Default]=default [C/C++]=cpp [Python]=python )
-for name in Default "C/C++" Python; do
+declare -A SUBDIR=(); NAMES=()      # profile name -> folder, written by capture.py
+while IFS=$'\t' read -r n s; do [ -n "$s" ] && { NAMES+=("$n"); SUBDIR[$n]=$s; }; done < "$ROOT/profiles/profiles.tsv"
+for name in "${NAMES[@]}"; do
     ensure_profile "$name"
     if [ "$SKIP_EXT" = 0 ]; then
         mapfile -t SPEC < <(strip_list "$ROOT/profiles/${SUBDIR[$name]}/extensions.txt")

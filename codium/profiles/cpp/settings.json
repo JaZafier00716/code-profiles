@@ -1,94 +1,112 @@
 {
-    // ===== C/C++ profile =====
-    // Based on " Embedded.code-profile" ("C / C++ / Embedded") from code-profiles@8ddf034.
-    // Shared keys (theme, icons, autosave, minimap, cSpell, git, EOL, whitespace, shader icons)
-    // come from the Default profile via workbench.settings.applyToAllProfiles.
-    // Tags: [R] recovered, [R*] recovered+adapted, [N] new.
+  // ===== C/C++ profile =====
+  // Based on " Embedded.code-profile" ("C / C++ / Embedded") from code-profiles@8ddf034.
+  // Shared keys (theme, icons, autosave, minimap, cSpell, git, EOL, whitespace, shader icons)
+  // come from the Default profile via workbench.settings.applyToAllProfiles.
+  // Tags: [R] recovered, [R*] recovered+adapted, [N] new.
 
-    "editor.tabSize": 2,                                         // [R*] inherited preference from main_profile for non-C files
-    "editor.defaultFormatter": "esbenp.prettier-vscode",         // [R*] Embedded used clangd globally; clangd only formats C-family, so it is scoped below
-    "editor.formatOnSave": true,                                 // [R]
-    "editor.formatOnPaste": true,                                // [R]
-    "editor.formatOnType": false,                                // [R*] not set in Embedded (=default false); made explicit
+  "editor.tabSize": 2, // [R*] inherited preference from main_profile for non-C files
+  "editor.defaultFormatter": "esbenp.prettier-vscode", // [R*] Embedded used clangd globally; clangd only formats C-family, so it is scoped below
+  "editor.formatOnSave": true, // [R]
+  "editor.formatOnPaste": true, // [R]
+  "editor.formatOnType": false, // [R*] not set in Embedded (=default false); made explicit
 
-    "[c]": {
-        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd", // [R]
-        "editor.tabSize": 4,                                     // [N] 4-space C/C++
-        "editor.insertSpaces": true,                             // [N]
-        "editor.detectIndentation": false,                       // [N]
-        "editor.wordBasedSuggestions": "off",                    // [R]
-        "editor.semanticHighlighting.enabled": true,             // [R]
-        "editor.stickyScroll.defaultModel": "foldingProviderModel", // [R]
-        "editor.suggest.insertMode": "replace"                   // [R]
-    },
-    "[cpp]": {
-        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd", // [R*] Embedded only had [c]; same block applied to C++
-        "editor.tabSize": 4,
-        "editor.insertSpaces": true,
-        "editor.detectIndentation": false,
-        "editor.wordBasedSuggestions": "off",
-        "editor.semanticHighlighting.enabled": true,
-        "editor.stickyScroll.defaultModel": "foldingProviderModel",
-        "editor.suggest.insertMode": "replace"
-    },
-    "[glsl]": {                                                  // [N] language id provided by slevesque.shader
-        "editor.tabSize": 4,
-        "editor.insertSpaces": true,
-        "editor.formatOnSave": false                             // no GLSL formatter installed
-    },
-    "[cmake]": {
-        "editor.tabSize": 4,                                     // [N]
-        "editor.formatOnSave": false                             // no CMake formatter installed
-    },
-    "[markdown]": {
-        "files.trimTrailingWhitespace": false
-    },
+  "[c]": {
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd", // [R]
+    "editor.tabSize": 4, // [N] 4-space C/C++
+    "editor.insertSpaces": true, // [N]
+    "editor.detectIndentation": false, // [N]
+    "editor.wordBasedSuggestions": "off", // [R]
+    "editor.semanticHighlighting.enabled": true, // [R]
+    "editor.stickyScroll.defaultModel": "foldingProviderModel", // [R]
+    "editor.suggest.insertMode": "replace", // [R]
+  },
+  "[cpp]": {
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd", // [R*] Embedded only had [c]; same block applied to C++
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.detectIndentation": false,
+    "editor.wordBasedSuggestions": "off",
+    "editor.semanticHighlighting.enabled": true,
+    "editor.stickyScroll.defaultModel": "foldingProviderModel",
+    "editor.suggest.insertMode": "replace",
+  },
+  "[glsl]": {
+    // [N] language id provided by slevesque.shader
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.formatOnSave": false,
+    "editor.defaultFormatter": "pablodegroot.glsl-intellisense", // no GLSL formatter installed
+  },
+  "[cmake]": {
+    "editor.tabSize": 4, // [N]
+    "editor.formatOnSave": false,
+    "editor.defaultFormatter": "KylinIdeTeam.cmake-intellisence", // no CMake formatter installed
+  },
+  "[markdown]": {
+    "files.trimTrailingWhitespace": false,
+  },
 
-    // ---- clangd ----  [N]  (replaces ms-vscode.cpptools, which Embedded already had disabled: C_Cpp.intelliSenseEngine=disabled)
-    "clangd.arguments": [
-        "--background-index",
-        "--clang-tidy",
-        "--header-insertion=iwyu",
-        "--completion-style=detailed",
-        "--fallback-style=LLVM"
+  // ---- clangd ----  [N]  (replaces ms-vscode.cpptools, which Embedded already had disabled: C_Cpp.intelliSenseEngine=disabled)
+  "clangd.arguments": [
+    "--background-index",
+    "--clang-tidy",
+    "--header-insertion=iwyu",
+    "--completion-style=detailed",
+    "--fallback-style=LLVM",
+  ],
+  "clangd.fallbackFlags": ["-Wall", "-Wextra"],
+  "clangd.detectExtensionConflicts": true,
+
+  // ---- CMake Tools ----
+  "cmake.options.statusBarVisibility": "visible", // [R] (was in main_profile)
+  "cmake.pinnedCommands": [
+    // [R]
+    "workbench.action.tasks.configureTaskRunner",
+    "workbench.action.tasks.runTask",
+  ],
+  "cmake.configureOnOpen": false, // [N] don't auto-configure every folder that happens to contain a CMakeLists.txt
+  // cmake.exportCompileCommandsFile defaults to true and cmake.buildDirectory to ${workspaceFolder}/build;
+  // clangd finds build/compile_commands.json in any parent directory, so nested folders still work.
+
+  // ---- GLSL lint ----  [N]
+  "glsllint.glslangValidatorPath": "glslangValidator",
+
+  // ---- User-level debug configurations (work in any folder) ----  [N]
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "CodeLLDB: debug active file",
+        "type": "lldb",
+        "request": "launch",
+        "program": "${fileDirname}/${fileBasenameNoExtension}",
+        "args": [],
+        "cwd": "${fileDirname}",
+        "preLaunchTask": "C/C++: build active file (debug)",
+      },
+      {
+        "name": "CodeLLDB: debug CMake target",
+        "type": "lldb",
+        "request": "launch",
+        "program": "${command:cmake.launchTargetPath}",
+        "args": [],
+        "cwd": "${workspaceFolder}",
+      },
     ],
-    "clangd.fallbackFlags": ["-Wall", "-Wextra"],
-    "clangd.detectExtensionConflicts": true,
-
-    // ---- CMake Tools ----
-    "cmake.options.statusBarVisibility": "visible",             // [R] (was in main_profile)
-    "cmake.pinnedCommands": [                                    // [R]
-        "workbench.action.tasks.configureTaskRunner",
-        "workbench.action.tasks.runTask"
-    ],
-    "cmake.configureOnOpen": false,                              // [N] don't auto-configure every folder that happens to contain a CMakeLists.txt
-    // cmake.exportCompileCommandsFile defaults to true and cmake.buildDirectory to ${workspaceFolder}/build;
-    // clangd finds build/compile_commands.json in any parent directory, so nested folders still work.
-
-    // ---- GLSL lint ----  [N]
-    "glsllint.glslangValidatorPath": "glslangValidator",
-
-    // ---- User-level debug configurations (work in any folder) ----  [N]
-    "launch": {
-        "version": "0.2.0",
-        "configurations": [
-            {
-                "name": "CodeLLDB: debug active file",
-                "type": "lldb",
-                "request": "launch",
-                "program": "${fileDirname}/${fileBasenameNoExtension}",
-                "args": [],
-                "cwd": "${fileDirname}",
-                "preLaunchTask": "C/C++: build active file (debug)"
-            },
-            {
-                "name": "CodeLLDB: debug CMake target",
-                "type": "lldb",
-                "request": "launch",
-                "program": "${command:cmake.launchTargetPath}",
-                "args": [],
-                "cwd": "${workspaceFolder}"
-            }
-        ]
-    }
+  },
+  "easy-codesnap.backgroundColor": "#abb8c3",
+  "easy-codesnap.boxShadow": "rgba(0, 0, 0, 0.55) 0px 20px 68px",
+  "easy-codesnap.containerPadding": "3em",
+  "easy-codesnap.realLineNumbers": true,
+  "easy-codesnap.roundedCorners": true,
+  "easy-codesnap.showLineNumbers": true,
+  "easy-codesnap.showWindowControls": false,
+  "easy-codesnap.showWindowTitle": true,
+  "easy-codesnap.shutterAction": "copy",
+  "easy-codesnap.target": "container",
+  "easy-codesnap.transparentBackground": false,
+  "easy-codesnap.uiCustomColors": {
+    "watermarkPositionInputSelectedBackground": "var(--vscode-focusBorder)",
+  },
 }
